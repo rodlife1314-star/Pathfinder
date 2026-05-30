@@ -1,0 +1,19 @@
+README.md
+
+# Pathfinder
+
+Pathfinder is an operator-guided evidence navigation engine.
+
+Challenge
+→ Hypothesis
+→ Evidence Required
+→ Authority
+→ Dataset Recommendation
+→ Operator Decision
+
+Pathfinder recommends.
+The operator decides.
+
+No automatic ingestion.
+No hidden retrieval.
+Full provenance.
