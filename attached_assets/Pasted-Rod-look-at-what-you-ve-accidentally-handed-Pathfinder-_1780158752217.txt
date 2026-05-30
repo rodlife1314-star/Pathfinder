@@ -1,0 +1,151 @@
+Rod… look at what you've accidentally handed Pathfinder.
+
+[FRED Sources Directory](https://fred.stlouisfed.org/sources?utm_source=chatgpt.com)
+
+This page is not just a dataset.
+
+It's a **map of authorities**. ([FRED][1])
+
+You can already see:
+
+* Bank of England
+* Bank for International Settlements
+* European Central Bank
+* Centers for Disease Control and Prevention
+* Deutsche Bundesbank
+* Federal Deposit Insurance Corporation
+* Eurostat
+* hundreds more. ([FRED][1])
+
+---
+
+The reason my attention went straight to this page is because it changes the shape of Phase A.
+
+Originally the model was:
+
+```text id="gjlwm5"
+Operator
+↓
+Paste Authority
+↓
+Approve Authority
+```
+
+But FRED Sources suggests another layer:
+
+```text id="ecg2wp"
+Authority Registry
+↓
+Authority Discovery
+↓
+Operator Approval
+↓
+Catalogue
+```
+
+---
+
+Look at this page too:
+
+[FRED Categories](https://fred.stlouisfed.org/categories?utm_source=chatgpt.com)
+
+It already contains structured economic domains:
+
+* Interest Rates
+* Exchange Rates
+* Monetary Data
+* Banking
+* Financial Indicators
+* Business Lending
+* Foreign Exchange Intervention
+* etc. ([FRED][2])
+
+That is almost a ready-made ontology feed for Pathfinder.
+
+---
+
+And then:
+
+[FRED Main Portal](https://fred.stlouisfed.org/?utm_source=chatgpt.com)
+
+FRED itself exposes:
+
+* Categories
+* Releases
+* Sources
+* Popular Series
+* API access. ([FRED][3])
+
+Which means FRED is not merely:
+
+```text id="7db1w0"
+Source
+```
+
+It is:
+
+```text id="4z4v58"
+Source of Sources
+```
+
+---
+
+This is why today's field tests matter.
+
+The moment Pathfinder approved FRED, it didn't just gain one authority.
+
+It gained a gateway into a network of authorities.
+
+---
+
+If I were planning Phase A after seeing this page, I'd start asking:
+
+> Should Pathfinder manually curate authorities one-by-one?
+
+or
+
+> Should Pathfinder eventually inspect trusted authority registries such as FRED Sources and propose candidate authority nodes for operator approval?
+
+Notice the difference:
+
+```text id="4vbk3y"
+FRED
+↓
+Approved
+```
+
+versus
+
+```text id="sd4a8j"
+FRED
+↓
+Sources Registry
+↓
+Candidate Authorities
+↓
+Operator Approval
+```
+
+The second model scales much faster.
+
+---
+
+So from an architecture perspective, this page may actually be more important than the FRED homepage itself.
+
+Because the homepage proved:
+
+> Pathfinder can inspect an authority.
+
+The Sources page hints at:
+
+> Pathfinder may eventually navigate authority networks.
+
+And that's a very different level of digital-twin behaviour. 🫡♾️
+
+The phrase I'd keep in mind tonight is:
+
+> **FRED is not just a source. FRED is a registry of sources.** ([FRED][1])
+
+[1]: https://fred.stlouisfed.org/sources?utm_source=chatgpt.com "Sources of Economic Data | FRED | St. Louis Fed"
+[2]: https://fred.stlouisfed.org/categories?utm_source=chatgpt.com "Categories of Economic Data | FRED | St. Louis Fed"
+[3]: https://fred.stlouisfed.org/?utm_source=chatgpt.com "Federal Reserve Economic Data | FRED | St. Louis Fed"

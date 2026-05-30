@@ -1,0 +1,87 @@
+Replit — Hermes Integration Patch.
+
+This is a staging/sandbox instruction only. Do not connect to GitHub. Do not modify deployment pipelines. Do not disturb the protected Cloud Run/GitHub truth loop.
+
+Objective:
+Integrate a separate Hermes doctrine/intelligence layer into the FORGE Replit edge node.
+
+Hermes must remain separate from Founder execution cards.
+
+Founder Cards = staff-facing operational layer.
+Hermes = advanced cognition / doctrine / intelligence layer.
+
+Hermes concept:
+A portable culinary mindset engine for Rod as Architect/Operator. It supports entering any culinary environment, mapping front-end and back-end operations, identifying disorder, and producing clean operational structure.
+
+Core 95/5 Rule:
+- 95% locked doctrine: Escoffier brigade discipline, Larousse technical reference, Thomas Keller refinement, WMM, timing, pass standards, cost discipline, prep structure.
+- 5% adaptive edge: live venue constraints, staff capability, available equipment, budget, pressure, service reality, seasonal context.
+
+Hermes must include three doctrine lenses:
+1. Escoffier Lens
+   - brigade order
+   - mise en place discipline
+   - station ownership
+   - classical sauce/prep logic
+   - service hierarchy
+   - operational clarity
+
+2. Larousse Lens
+   - technical definitions
+   - classical culinary reference
+   - correct terminology
+   - canonical methods
+   - recipe lineage
+   - culinary authority layer
+
+3. Thomas Keller Lens
+   - refinement
+   - restraint
+   - precision
+   - elegance
+   - ingredient respect
+   - repetition
+   - calm excellence
+   - clean plating logic
+
+Hermes should be designed as a future Tensor GPU / NVIDIA edge-inference layer, but implemented in Replit only as a staged architecture and interface concept for now.
+
+Add a Hermes section or advanced operator view that can:
+- explain a dish through the three doctrine lenses
+- compare Founder execution against Hermes doctrine
+- identify operational drift
+- suggest clean refinements without changing locked specs automatically
+- separate staff-facing simplicity from operator-facing intelligence
+- mark whether a recommendation belongs to 95% doctrine or 5% adaptive edge
+
+Web/reference access requirement:
+Design Hermes so it can later access external references for Thomas Keller, Escoffier, and Larousse sources, including books, doctrines, recipe principles, public references, and culinary inspiration. For now, do not scrape or embed copyrighted book text. Use only source-aware summaries, metadata placeholders, and citation-ready architecture.
+
+Important separation law:
+Do not place Hermes doctrine, ontology, telemetry, entropy, topology, or deep intelligence language on Founder Cards.
+
+Founder Cards remain:
+- clean
+- fast
+- printable
+- touch-friendly
+- staff-facing
+- execution-only
+
+Hermes remains:
+- advanced
+- operator-facing
+- doctrine-aware
+- future GPU/inference-ready
+- separate from GitHub source-of-truth authority
+
+Preserve phrase:
+“Clean is fast. Fast is clean.”
+
+Deliverable:
+Inspect the current app and propose the safest implementation plan first. Do not modify files until the plan is clear. Report:
+1. where Hermes should live in the app,
+2. how it stays separate from Founder Cards,
+3. what data model changes are needed,
+4. what UI changes are needed,
+5. what risks could create drift.

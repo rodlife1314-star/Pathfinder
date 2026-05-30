@@ -1,0 +1,62 @@
+Replit — inspect and plan Hermes Spatial Compiler mode.
+
+Current issue:
+The pipeline can ingest recipes and source cards, and Hermes can audit/patch fields, but Hermes is not yet compiling recipes into the spatial reasoning layer shown in the Cloud Run Rodz Bible app.
+
+Goal:
+Add a Hermes Spatial Compiler mode that reads existing spec/card data and produces a structured visual blueprint.
+
+This is separate from Hermes Audit and Hermes Patch.
+
+Hermes modes should become:
+1. AUDIT — doctrine completeness, drift, missing fields
+2. PATCH — operator-approved spec refinement
+3. SPATIAL — embodied execution blueprint
+
+Spatial Compiler should infer from:
+- WMM quantities
+- method steps
+- temperature targets
+- timing windows
+- station ownership
+- pass signals
+- reject signals
+- plating layer
+- yield / Founder 6
+- rawSource where available
+
+Spatial output should include:
+- spatialTransformationOverview
+- stageLayouts
+- station ownership per stage
+- vessels/tools per stage
+- thermal path
+- texture evolution
+- plating blueprint
+- visual end-state
+- risk boundaries
+- execution choreography
+
+Example target style:
+“phase transition from low-viscosity dairy base to structured micro-crystalline matrix”
+“thermal hydration at Pâtissier station”
+“cold-shear emulsification”
+“batch freezer draw to -5°C”
+“60g quenelle centred with controlled negative space”
+
+Important:
+Do not use public SIXES guest copy.
+Do not mutate specs.
+Do not generate patches yet.
+Do not expose Spatial mode to public pages.
+
+Plan first:
+1. inspect current HermesDoctrineEngine and patch generator,
+2. inspect whether spatial fields already exist in rawSource/spec data,
+3. propose the TypeScript shape for SpatialBlueprint,
+4. propose UI placement as a third Hermes tab,
+5. propose deterministic Phase 1 generation rules,
+6. identify where future Tensor inference would replace deterministic generation,
+7. report risks of hallucination or over-inference.
+
+This should compile the existing recipe/spec/card into a visual-spatial execution model, not simply display raw fields.

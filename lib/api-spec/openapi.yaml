@@ -1,0 +1,2194 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: FORGE Service Commander API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: gemini
+    description: Gemini AI chat and image operations
+  - name: engines
+    description: Kitchen engine modules
+  - name: specs
+    description: Dish spec cards
+  - name: signals
+    description: Pass / reject signals
+  - name: jemma
+    description: JEMMA deterministic validation
+  - name: service
+    description: Service mode and dashboard
+  - name: prep
+    description: Prep Engine doctrine items
+  - name: hermes
+    description: Hermes doctrine intelligence — patch proposals and operator approval
+  - name: pipeline
+    description: Operator-only content inventory — source records, ingestion status, conversion pipeline
+  - name: aether
+    description: AETHER ingestion bay — universal source intake, parsing, metadata, and queryability
+  - name: pathfinder
+    description: Pathfinder operator-added source nodes — inspect, approve, and catalogue authoritative data sources
+  - name: Auth
+    description: Browser and mobile authentication endpoints.
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /engines:
+    get:
+      operationId: listEngines
+      tags: [engines]
+      summary: List all kitchen engine modules
+      responses:
+        "200":
+          description: List of engines
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Engine"
+
+  /engines/{engineId}:
+    get:
+      operationId: getEngine
+      tags: [engines]
+      summary: Get a specific engine module
+      parameters:
+        - name: engineId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Engine detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Engine"
+    patch:
+      operationId: updateEngineStatus
+      tags: [engines]
+      summary: Update engine status or station info
+      parameters:
+        - name: engineId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateEngineStatusBody"
+      responses:
+        "200":
+          description: Updated engine
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Engine"
+
+  /specs:
+    get:
+      operationId: listSpecs
+      tags: [specs]
+      summary: List all dish spec cards
+      parameters:
+        - name: engineId
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of specs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Spec"
+    post:
+      operationId: createSpec
+      tags: [specs]
+      summary: Create a new spec card
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSpecBody"
+      responses:
+        "201":
+          description: Created spec
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Spec"
+
+  /specs/{specId}:
+    get:
+      operationId: getSpec
+      tags: [specs]
+      summary: Get a single spec card
+      parameters:
+        - name: specId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Spec card
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Spec"
+
+  /signals:
+    get:
+      operationId: listSignals
+      tags: [signals]
+      summary: List recent pass/reject signals
+      parameters:
+        - name: engineId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pass, reject]
+      responses:
+        "200":
+          description: List of signals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Signal"
+    post:
+      operationId: createSignal
+      tags: [signals]
+      summary: Record a pass or reject signal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSignalBody"
+      responses:
+        "201":
+          description: Created signal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Signal"
+
+  /jemma/audit:
+    get:
+      operationId: listJemmaAudits
+      tags: [jemma]
+      summary: List JEMMA validation audit records
+      parameters:
+        - name: engineId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pass, fail, warning]
+      responses:
+        "200":
+          description: JEMMA audit records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JemmaAudit"
+    post:
+      operationId: runJemmaAudit
+      tags: [jemma]
+      summary: Run JEMMA deterministic validation on a spec
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RunJemmaAuditBody"
+      responses:
+        "201":
+          description: Audit result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JemmaAudit"
+
+  /jemma/breaches:
+    get:
+      operationId: listTimeLawBreaches
+      tags: [jemma]
+      summary: List active Time Law and holding time breaches
+      responses:
+        "200":
+          description: Active breaches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimeLawBreach"
+
+  /service/mode:
+    get:
+      operationId: getServiceMode
+      tags: [service]
+      summary: Get current service mode
+      responses:
+        "200":
+          description: Current service mode
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceMode"
+    patch:
+      operationId: setServiceMode
+      tags: [service]
+      summary: Set service mode (Service / Prep / Audit)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetServiceModeBody"
+      responses:
+        "200":
+          description: Updated mode
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceMode"
+
+  /service/dashboard:
+    get:
+      operationId: getDashboardSummary
+      tags: [service]
+      summary: Live dashboard summary — engine statuses, breach counts, signal totals
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /prep:
+    get:
+      operationId: listPrepItems
+      tags: [prep]
+      summary: List all prep doctrine items
+      parameters:
+        - name: engineId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [RAW, ACTIVE, RESTING, READY, HOLDING, EXPIRED, FAILED, RECOVERING]
+      responses:
+        "200":
+          description: List of prep items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PrepItem"
+
+  /prep/{prepId}:
+    get:
+      operationId: getPrepItem
+      tags: [prep]
+      summary: Get a single prep doctrine item
+      parameters:
+        - name: prepId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Prep item doctrine
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrepItem"
+    patch:
+      operationId: updatePrepItemState
+      tags: [prep]
+      summary: Update prep item execution state
+      parameters:
+        - name: prepId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePrepItemStateBody"
+      responses:
+        "200":
+          description: Updated prep item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrepItem"
+
+  /hermes/patches:
+    get:
+      operationId: listHermesPatches
+      tags: [hermes]
+      summary: List Hermes doctrine patch proposals for a spec
+      parameters:
+        - name: specId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [PENDING, APPROVED, REJECTED, DEFERRED]
+      responses:
+        "200":
+          description: List of Hermes patches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HermesPatch"
+    post:
+      operationId: proposeHermesPatches
+      tags: [hermes]
+      summary: Propose a batch of Hermes doctrine patches for a spec
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProposeHermesPatchesBody"
+      responses:
+        "201":
+          description: Proposed patches created
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HermesPatch"
+
+  /hermes/patches/{patchId}:
+    patch:
+      operationId: updateHermesPatch
+      tags: [hermes]
+      summary: Approve, reject, or defer a Hermes patch proposal
+      parameters:
+        - name: patchId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateHermesPatchBody"
+      responses:
+        "200":
+          description: Updated Hermes patch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HermesPatch"
+
+  /aether/sources:
+    get:
+      operationId: listAetherSources
+      tags: [aether]
+      summary: List all ingested AETHER sources
+      responses:
+        "200":
+          description: List of sources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AetherSource"
+
+  /aether/sources/{id}:
+    get:
+      operationId: getAetherSource
+      tags: [aether]
+      summary: Get a single AETHER source by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Source detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AetherSource"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteAetherSource
+      tags: [aether]
+      summary: Delete an AETHER source
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /aether/sources/{id}/query:
+    post:
+      operationId: queryAetherSource
+      tags: [aether]
+      summary: Query an AETHER source using the interpretation layer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AetherQueryRequest"
+      responses:
+        "200":
+          description: Query result with provenance
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AetherQueryResponse"
+        "404":
+          description: Source not found
+
+  /pathfinder/sources/inspect:
+    post:
+      operationId: inspectPathfinderSource
+      tags: [pathfinder]
+      summary: Inspect a candidate source URL and return a preview source node (no persistence, no ingestion)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InspectSourceRequest"
+      responses:
+        "200":
+          description: Inspected source-node preview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SourceNodePreview"
+        "400":
+          description: Invalid request
+
+  /pathfinder/sources:
+    get:
+      operationId: listPathfinderSources
+      tags: [pathfinder]
+      summary: List operator-approved Pathfinder source nodes
+      responses:
+        "200":
+          description: Approved source nodes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PathfinderSource"
+    post:
+      operationId: createPathfinderSource
+      tags: [pathfinder]
+      summary: Approve an inspected source node and add it to the catalogue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePathfinderSourceRequest"
+      responses:
+        "201":
+          description: Source node added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PathfinderSource"
+        "400":
+          description: Invalid request
+        "409":
+          description: A source for this authority or URL is already catalogued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SourceConflict"
+
+  /pathfinder/sources/{id}:
+    delete:
+      operationId: deletePathfinderSource
+      tags: [pathfinder]
+      summary: Remove an operator-added source node from the catalogue
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+
+  /pipeline/sources:
+    get:
+      operationId: listPipelineSources
+      tags: [pipeline]
+      summary: List all source recipe records in the content pipeline
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [SOURCE, PARTIAL, DOCTRINE_DRAFT, RATIFIED, LOCKED, LIVE]
+        - name: engineSlug
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: flag
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [ALLERGEN_REVIEW_REQUIRED, CONFLICT_REVIEW_REQUIRED, PATCH_CANDIDATE]
+      responses:
+        "200":
+          description: Source record list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  records:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/SourceRecord"
+                  total:
+                    type: integer
+                required: [records, total]
+
+  /gemini/conversations:
+    get:
+      operationId: listGeminiConversations
+      tags: [gemini]
+      summary: List all conversations
+      responses:
+        "200":
+          description: List of conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GeminiConversation"
+    post:
+      operationId: createGeminiConversation
+      tags: [gemini]
+      summary: Create a new conversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeminiConversationInput"
+      responses:
+        "201":
+          description: Created conversation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiConversation"
+  /gemini/conversations/{id}:
+    get:
+      operationId: getGeminiConversation
+      tags: [gemini]
+      summary: Get conversation with messages
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Conversation with messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiConversationWithMessages"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiError"
+    delete:
+      operationId: deleteGeminiConversation
+      tags: [gemini]
+      summary: Delete a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiError"
+  /gemini/conversations/{id}/messages:
+    get:
+      operationId: listGeminiMessages
+      tags: [gemini]
+      summary: List messages in a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GeminiMessage"
+    post:
+      operationId: sendGeminiMessage
+      tags: [gemini]
+      summary: Send a message and receive an AI response (SSE stream)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeminiMessageInput"
+      responses:
+        "200":
+          description: SSE stream of assistant response chunks
+          content:
+            text/event-stream: {}
+  /gemini/generate-image:
+    post:
+      operationId: generateGeminiImage
+      tags: [gemini]
+      summary: Generate an image from a text prompt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeminiImageInput"
+      responses:
+        "200":
+          description: Generated image data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiImageOutput"
+
+  /pipeline/sources/{sourceId}:
+    get:
+      operationId: getPipelineSource
+      tags: [pipeline]
+      summary: Get a single source recipe record by ID
+      parameters:
+        - name: sourceId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Source record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SourceRecord"
+        "404":
+          description: Not found
+  /auth/user:
+    get:
+      tags: [Auth]
+      operationId: getCurrentAuthUser
+      summary: Get the currently authenticated user
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+      responses:
+        '200':
+          description: Auth status resolved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthUserEnvelope'
+  /login:
+    get:
+      tags: [Auth]
+      operationId: beginBrowserLogin
+      summary: Start the browser OIDC login flow
+      parameters:
+        - name: returnTo
+          in: query
+          required: false
+          description: Relative path to redirect to after login (must start with `/`). Defaults to `/`.
+          schema:
+            type: string
+      responses:
+        '302':
+          description: Redirect to the OIDC authorization endpoint.
+  /callback:
+    get:
+      tags: [Auth]
+      operationId: handleBrowserLoginCallback
+      summary: Complete the browser OIDC login flow
+      parameters:
+        - name: code
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: iss
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uri
+      responses:
+        '302':
+          description: Redirect to the `returnTo` path on success (defaults to `/`) or `/api/login` on failure.
+  /logout:
+    get:
+      tags: [Auth]
+      operationId: logoutBrowserSession
+      summary: Clear the session and begin OIDC logout
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+      responses:
+        '302':
+          description: Redirect to the OIDC provider logout URL.
+  /mobile-auth/token-exchange:
+    post:
+      tags: [Auth]
+      operationId: exchangeMobileAuthorizationCode
+      summary: Exchange a mobile OIDC code for a session token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MobileTokenExchangeRequest'
+      responses:
+        '200':
+          description: Session created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MobileTokenExchangeSuccess'
+        '400':
+          description: Missing or invalid required fields.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Token did not contain usable claims.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '500':
+          description: Token exchange failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /mobile-auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logoutMobileSession
+      summary: Delete a mobile session token
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+      responses:
+        '200':
+          description: Logout processed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutSuccess'
+
+components:
+  parameters:
+    AuthorizationSessionHeader:
+      name: Authorization
+      in: header
+      required: false
+      description: Opaque session token — `Bearer <sid>`.
+      schema:
+        type: string
+    SessionCookie:
+      name: sid
+      in: cookie
+      required: false
+      description: Browser session cookie.
+      schema:
+        type: string
+  schemas:
+    AuthUser:
+      type: object
+      required: [id, email, firstName, lastName, profileImageUrl]
+      properties:
+        id:
+          type: string
+        email:
+          type: [string, 'null']
+          format: email
+        firstName:
+          type: [string, 'null']
+        lastName:
+          type: [string, 'null']
+        profileImageUrl:
+          type: [string, 'null']
+    AuthUserEnvelope:
+      type: object
+      required: [user]
+      properties:
+        user:
+          oneOf:
+            - $ref: '#/components/schemas/AuthUser'
+            - type: 'null'
+    MobileTokenExchangeRequest:
+      type: object
+      required: [code, code_verifier, redirect_uri, state]
+      properties:
+        code:
+          type: string
+          minLength: 1
+        code_verifier:
+          type: string
+          minLength: 1
+        redirect_uri:
+          type: string
+          minLength: 1
+          format: uri
+        state:
+          type: string
+          minLength: 1
+        nonce:
+          type: string
+          minLength: 1
+    MobileTokenExchangeSuccess:
+      type: object
+      required: [token]
+      properties:
+        token:
+          type: string
+    LogoutSuccess:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+          const: true
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    Engine:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          description: "e.g. Prep Engine, Pizza Engine"
+        slug:
+          type: string
+          description: "e.g. prep, pizza, burger, sunday_roast, dessert"
+        status:
+          type: string
+          enum: [active, idle, holding, breach, offline]
+        stationOwner:
+          type: string
+          nullable: true
+        activeItemCount:
+          type: integer
+        prepCount:
+          type: integer
+        timingWindowMinutes:
+          type: integer
+        holdingTimeMinutes:
+          type: integer
+        lastUpdated:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - slug
+        - status
+        - activeItemCount
+        - prepCount
+        - timingWindowMinutes
+        - holdingTimeMinutes
+        - lastUpdated
+
+    UpdateEngineStatusBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [active, idle, holding, breach, offline]
+        stationOwner:
+          type: string
+          nullable: true
+        prepCount:
+          type: integer
+        holdingTimeMinutes:
+          type: integer
+
+    Spec:
+      type: object
+      properties:
+        id:
+          type: string
+        engineId:
+          type: string
+        engineSlug:
+          type: string
+        dishName:
+          type: string
+        description:
+          type: string
+        ingredients:
+          type: array
+          items:
+            $ref: "#/components/schemas/SpecIngredient"
+        steps:
+          type: array
+          items:
+            type: string
+        allergens:
+          type: array
+          items:
+            type: string
+        portionWeight:
+          type: string
+          nullable: true
+        cookTimeMinutes:
+          type: integer
+        holdingTempC:
+          type: number
+          nullable: true
+        maxHoldingMinutes:
+          type: integer
+          nullable: true
+        printSize:
+          type: string
+          enum: [A4, A5]
+        version:
+          type: string
+        approvedBy:
+          type: string
+        state:
+          type: string
+          enum: [RAW, ACTIVE, RESTING, READY, HOLDING, EXPIRED, FAILED, RECOVERING]
+        serviceImpact:
+          type: string
+          enum: [LOW, MEDIUM, HIGH, CRITICAL, SEVERE]
+        failureClass:
+          type: string
+          enum: [THERMAL, STRUCTURAL, TEMPORAL, SYNCHRONIZATION, CONTAMINATION, DEGRADATION, COMPRESSION, FLOW]
+          nullable: true
+        extendedData:
+          $ref: "#/components/schemas/SpecExtendedData"
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - engineId
+        - engineSlug
+        - dishName
+        - description
+        - ingredients
+        - steps
+        - allergens
+        - cookTimeMinutes
+        - printSize
+        - version
+        - approvedBy
+        - state
+        - serviceImpact
+        - createdAt
+
+    SpecExtendedData:
+      type: object
+      properties:
+        controlLaw:
+          type: string
+        stationCommand:
+          type: string
+        binaryPassSignals:
+          type: array
+          items:
+            type: string
+        rejectSignals:
+          type: array
+          items:
+            type: string
+        criticalFailureLaw:
+          type: string
+        jemmaMapping:
+          type: array
+          items:
+            $ref: "#/components/schemas/JemmaMappingEntry"
+        recoveryMove:
+          type: string
+        preServiceChecks:
+          type: array
+          items:
+            type: string
+        atPassChecks:
+          type: array
+          items:
+            type: string
+        yieldOutput:
+          type: string
+        thermalTarget:
+          type: string
+        systemLock:
+          type: string
+        shelfLife:
+          type: string
+        entropyClass:
+          type: string
+        downstreamSystems:
+          type: array
+          items:
+            type: string
+        rootLayer:
+          type: string
+        serviceStandard:
+          type: string
+        yieldData:
+          type: object
+          properties:
+            founderTest6:
+              type: string
+            production20:
+              type: string
+            portionSize:
+              type: string
+          required: [founderTest6, production20, portionSize]
+        founderTest6Quantities:
+          type: object
+          properties:
+            note:
+              type: string
+            components:
+              type: array
+              items:
+                type: object
+                properties:
+                  label:
+                    type: string
+                  ingredients:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        quantity:
+                          type: string
+                        unit:
+                          type: string
+                      required: [name, quantity, unit]
+                required: [label, ingredients]
+          required: [components]
+        mep:
+          type: object
+          properties:
+            core:
+              type: array
+              items:
+                type: string
+            sauce:
+              type: array
+              items:
+                type: string
+            texture:
+              type: array
+              items:
+                type: string
+            garnish:
+              type: array
+              items:
+                type: string
+            holding:
+              type: string
+            service:
+              type: string
+          required: [core, sauce, texture, garnish, holding, service]
+        timeLaw:
+          type: object
+          properties:
+            prepWindow:
+              type: string
+            setOrBakeWindow:
+              type: string
+            holdingWindow:
+              type: string
+            platingWindow:
+              type: string
+            failureBeginsAt:
+              type: string
+          required: [prepWindow, setOrBakeWindow, holdingWindow, platingWindow, failureBeginsAt]
+        serviceExecution:
+          type: object
+          properties:
+            ticketIn:
+              type: string
+            buildOrder:
+              type: array
+              items:
+                type: string
+            passCheck:
+              type: string
+          required: [ticketIn, buildOrder, passCheck]
+        gpLogic:
+          type: object
+          properties:
+            targetGP:
+              type: string
+            costControlPoint:
+              type: string
+            wasteRisk:
+              type: string
+          required: [targetGP, costControlPoint, wasteRisk]
+        printCard:
+          type: object
+          properties:
+            a5Front:
+              type: string
+            a5Back:
+              type: string
+            headChefNotes:
+              type: string
+          required: [a5Front, a5Back, headChefNotes]
+        classicReference:
+          type: string
+        doctrineNotes:
+          type: string
+        wmm:
+          type: object
+          description: Weights · Measures · Method — precision production data
+          properties:
+            weights:
+              type: array
+              items:
+                type: string
+            measures:
+              type: array
+              items:
+                type: string
+            method:
+              type: array
+              items:
+                type: string
+
+    JemmaMappingEntry:
+      type: object
+      properties:
+        code:
+          type: string
+        error:
+          type: string
+        recovery:
+          type: string
+      required: [code, error, recovery]
+
+    SpecIngredient:
+      type: object
+      properties:
+        name:
+          type: string
+        quantity:
+          type: string
+        unit:
+          type: string
+      required: [name, quantity, unit]
+
+    CreateSpecBody:
+      type: object
+      properties:
+        engineId:
+          type: string
+        engineSlug:
+          type: string
+        dishName:
+          type: string
+        description:
+          type: string
+        ingredients:
+          type: array
+          items:
+            $ref: "#/components/schemas/SpecIngredient"
+        steps:
+          type: array
+          items:
+            type: string
+        allergens:
+          type: array
+          items:
+            type: string
+        portionWeight:
+          type: string
+          nullable: true
+        cookTimeMinutes:
+          type: integer
+        holdingTempC:
+          type: number
+          nullable: true
+        maxHoldingMinutes:
+          type: integer
+          nullable: true
+        printSize:
+          type: string
+          enum: [A4, A5]
+        version:
+          type: string
+        approvedBy:
+          type: string
+        state:
+          type: string
+          enum: [RAW, ACTIVE, RESTING, READY, HOLDING, EXPIRED, FAILED, RECOVERING]
+        serviceImpact:
+          type: string
+          enum: [LOW, MEDIUM, HIGH, CRITICAL, SEVERE]
+        failureClass:
+          type: string
+          enum: [THERMAL, STRUCTURAL, TEMPORAL, SYNCHRONIZATION, CONTAMINATION, DEGRADATION, COMPRESSION, FLOW]
+          nullable: true
+        extendedData:
+          $ref: "#/components/schemas/SpecExtendedData"
+          nullable: true
+      required:
+        - engineId
+        - engineSlug
+        - dishName
+        - description
+        - ingredients
+        - steps
+        - allergens
+        - cookTimeMinutes
+        - printSize
+        - version
+        - approvedBy
+
+    Signal:
+      type: object
+      properties:
+        id:
+          type: string
+        engineId:
+          type: string
+        engineSlug:
+          type: string
+        dishName:
+          type: string
+        type:
+          type: string
+          enum: [pass, reject]
+        reason:
+          type: string
+          nullable: true
+        operatorName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - engineId
+        - engineSlug
+        - dishName
+        - type
+        - operatorName
+        - createdAt
+
+    CreateSignalBody:
+      type: object
+      properties:
+        engineId:
+          type: string
+        engineSlug:
+          type: string
+        dishName:
+          type: string
+        type:
+          type: string
+          enum: [pass, reject]
+        reason:
+          type: string
+          nullable: true
+        operatorName:
+          type: string
+      required: [engineId, engineSlug, dishName, type, operatorName]
+
+    JemmaAudit:
+      type: object
+      properties:
+        id:
+          type: string
+        specId:
+          type: string
+        engineId:
+          type: string
+        engineSlug:
+          type: string
+        dishName:
+          type: string
+        status:
+          type: string
+          enum: [pass, fail, warning]
+        checks:
+          type: array
+          items:
+            $ref: "#/components/schemas/JemmaCheck"
+        auditedBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - specId
+        - engineId
+        - engineSlug
+        - dishName
+        - status
+        - checks
+        - auditedBy
+        - createdAt
+
+    JemmaCheck:
+      type: object
+      properties:
+        rule:
+          type: string
+        passed:
+          type: boolean
+        detail:
+          type: string
+      required: [rule, passed, detail]
+
+    RunJemmaAuditBody:
+      type: object
+      properties:
+        specId:
+          type: string
+        auditedBy:
+          type: string
+      required: [specId, auditedBy]
+
+    TimeLawBreach:
+      type: object
+      properties:
+        id:
+          type: string
+        engineId:
+          type: string
+        engineSlug:
+          type: string
+        dishName:
+          type: string
+        breachType:
+          type: string
+          enum: [time_law, holding_time, prep_window]
+        maxAllowedMinutes:
+          type: integer
+        elapsedMinutes:
+          type: integer
+        severity:
+          type: string
+          enum: [warning, critical]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - engineId
+        - engineSlug
+        - dishName
+        - breachType
+        - maxAllowedMinutes
+        - elapsedMinutes
+        - severity
+        - createdAt
+
+    ServiceMode:
+      type: object
+      properties:
+        mode:
+          type: string
+          enum: [service, prep, audit]
+        setBy:
+          type: string
+        setAt:
+          type: string
+          format: date-time
+      required: [mode, setBy, setAt]
+
+    SetServiceModeBody:
+      type: object
+      properties:
+        mode:
+          type: string
+          enum: [service, prep, audit]
+        setBy:
+          type: string
+      required: [mode, setBy]
+
+    DashboardSummary:
+      type: object
+      properties:
+        mode:
+          type: string
+          enum: [service, prep, audit]
+        totalActiveItems:
+          type: integer
+        totalBreaches:
+          type: integer
+        totalPassSignals:
+          type: integer
+        totalRejectSignals:
+          type: integer
+        engineSummaries:
+          type: array
+          items:
+            $ref: "#/components/schemas/EngineSummary"
+      required:
+        - mode
+        - totalActiveItems
+        - totalBreaches
+        - totalPassSignals
+        - totalRejectSignals
+        - engineSummaries
+
+    EngineSummary:
+      type: object
+      properties:
+        engineId:
+          type: string
+        engineSlug:
+          type: string
+        name:
+          type: string
+        status:
+          type: string
+          enum: [active, idle, holding, breach, offline]
+        breachCount:
+          type: integer
+        passCount:
+          type: integer
+        rejectCount:
+          type: integer
+      required:
+        - engineId
+        - engineSlug
+        - name
+        - status
+        - breachCount
+        - passCount
+        - rejectCount
+
+    PrepItem:
+      type: object
+      properties:
+        id:
+          type: string
+          description: "e.g. PREP-001"
+        name:
+          type: string
+        engineId:
+          type: string
+        yieldOutput:
+          type: string
+        timeLaw:
+          type: string
+        controlLaw:
+          type: string
+        wmmSteps:
+          type: array
+          items:
+            type: string
+        passSignals:
+          type: array
+          items:
+            type: string
+        rejectSignals:
+          type: array
+          items:
+            type: string
+        failStates:
+          type: array
+          items:
+            type: string
+        recoveryMove:
+          type: string
+        owner:
+          type: string
+        serviceImpact:
+          type: string
+          enum: [LOW, MEDIUM, HIGH, CRITICAL, SEVERE]
+        failureClass:
+          type: string
+          enum: [THERMAL, STRUCTURAL, TEMPORAL, SYNCHRONIZATION, CONTAMINATION, DEGRADATION, COMPRESSION, FLOW]
+          nullable: true
+        downstreamSystems:
+          type: array
+          items:
+            type: string
+        state:
+          type: string
+          enum: [RAW, ACTIVE, RESTING, READY, HOLDING, EXPIRED, FAILED, RECOVERING]
+        shelfLife:
+          type: string
+        optimalWindow:
+          type: string
+        entropyClass:
+          type: string
+          nullable: true
+        version:
+          type: string
+        approvedBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - engineId
+        - yieldOutput
+        - timeLaw
+        - controlLaw
+        - wmmSteps
+        - passSignals
+        - rejectSignals
+        - failStates
+        - recoveryMove
+        - owner
+        - serviceImpact
+        - downstreamSystems
+        - state
+        - shelfLife
+        - optimalWindow
+        - version
+        - approvedBy
+        - createdAt
+
+    UpdatePrepItemStateBody:
+      type: object
+      properties:
+        state:
+          type: string
+          enum: [RAW, ACTIVE, RESTING, READY, HOLDING, EXPIRED, FAILED, RECOVERING]
+      required: [state]
+
+    HermesPatch:
+      type: object
+      properties:
+        id:
+          type: string
+        specId:
+          type: string
+        patchType:
+          type: string
+          enum: [timeLaw, miseEnPlace, classicReference, passSignals, rejectSignals, recoveryMove, preServiceChecks, serviceStandard, platingWindow, doctrineNotes]
+        proposedValue: {}
+        currentValue: {}
+        doctrineWeight:
+          type: string
+          enum: [DOCTRINE, EDGE]
+        lensId:
+          type: string
+          enum: [escoffier, larousse, keller]
+        rationale:
+          type: string
+        status:
+          type: string
+          enum: [PENDING, APPROVED, REJECTED, DEFERRED]
+        decisionBy:
+          type: string
+          nullable: true
+        decisionAt:
+          type: string
+          format: date-time
+          nullable: true
+        operatorEdit: {}
+        operatorNote:
+          type: string
+          nullable: true
+        trajectory: {}
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - specId
+        - patchType
+        - proposedValue
+        - doctrineWeight
+        - lensId
+        - rationale
+        - status
+        - createdAt
+
+    HermesPatchProposal:
+      type: object
+      properties:
+        patchType:
+          type: string
+          enum: [timeLaw, miseEnPlace, classicReference, passSignals, rejectSignals, recoveryMove, preServiceChecks, serviceStandard, platingWindow, doctrineNotes]
+        proposedValue: {}
+        currentValue: {}
+        doctrineWeight:
+          type: string
+          enum: [DOCTRINE, EDGE]
+        lensId:
+          type: string
+          enum: [escoffier, larousse, keller]
+        rationale:
+          type: string
+      required: [patchType, proposedValue, doctrineWeight, lensId, rationale]
+
+    ProposeHermesPatchesBody:
+      type: object
+      properties:
+        specId:
+          type: string
+        patches:
+          type: array
+          items:
+            $ref: "#/components/schemas/HermesPatchProposal"
+      required: [specId, patches]
+
+    UpdateHermesPatchBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [APPROVED, REJECTED, DEFERRED]
+        operatorEdit: {}
+        operatorNote:
+          type: string
+      required: [status]
+
+    SourceRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        sourceId:
+          type: string
+        sourceType:
+          type: string
+          enum: [RODZBIBLE_PORTABLE_SPEC, GEMINI_BIBLE, FORMATOS_DESSERT, FORGE_SEED]
+        sourceName:
+          type: string
+        sourceFile:
+          type: string
+        targetEngineSlug:
+          type: string
+          nullable: true
+        conversionStatus:
+          type: string
+          enum: [SOURCE, PARTIAL, DOCTRINE_DRAFT, RATIFIED, LOCKED, LIVE]
+        flags:
+          type: array
+          items:
+            type: string
+            enum: [ALLERGEN_REVIEW_REQUIRED, CONFLICT_REVIEW_REQUIRED, PATCH_CANDIDATE]
+        linkedSpecId:
+          type: string
+          nullable: true
+        conflictNotes:
+          type: string
+          nullable: true
+        allergensDeclared:
+          type: array
+          nullable: true
+          items:
+            type: string
+        operatorNotes:
+          type: string
+          nullable: true
+        rawSource: {}
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - sourceId
+        - sourceType
+        - sourceName
+        - sourceFile
+        - conversionStatus
+        - flags
+        - rawSource
+        - createdAt
+
+    GeminiConversation:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - title
+        - createdAt
+
+    GeminiMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        conversationId:
+          type: integer
+        role:
+          type: string
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - conversationId
+        - role
+        - content
+        - createdAt
+
+    GeminiConversationInput:
+      type: object
+      properties:
+        title:
+          type: string
+      required:
+        - title
+
+    GeminiMessageInput:
+      type: object
+      properties:
+        content:
+          type: string
+      required:
+        - content
+
+    GeminiConversationWithMessages:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/GeminiMessage"
+      required:
+        - id
+        - title
+        - createdAt
+        - messages
+
+    GeminiImageInput:
+      type: object
+      properties:
+        prompt:
+          type: string
+      required:
+        - prompt
+
+    GeminiImageOutput:
+      type: object
+      properties:
+        b64_json:
+          type: string
+        mimeType:
+          type: string
+      required:
+        - b64_json
+        - mimeType
+
+    GeminiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    RetrievableUnit:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [text, table, page, sheet, key, file]
+        content:
+          type: string
+        metadata:
+          type: object
+          nullable: true
+      required: [id, type, content]
+
+    AetherSource:
+      type: object
+      properties:
+        id:
+          type: string
+        sourceName:
+          type: string
+        sourceType:
+          type: string
+          enum: [json, pdf, zip, csv, xlsx, txt, md, github, url]
+        originalFilename:
+          type: string
+          nullable: true
+        extractedText:
+          type: string
+          nullable: true
+        tables:
+          type: array
+          nullable: true
+          items:
+            type: object
+        metadata:
+          type: object
+          nullable: true
+        hash:
+          type: string
+        ingestionStatus:
+          type: string
+          enum: [pending, processing, ready, failed]
+        retrievableUnits:
+          type: array
+          nullable: true
+          items:
+            $ref: "#/components/schemas/RetrievableUnit"
+        fileSize:
+          type: integer
+          nullable: true
+        lastQueriedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        errorMessage:
+          type: string
+          nullable: true
+      required: [id, sourceName, sourceType, hash, ingestionStatus, createdAt]
+
+    AetherQueryRequest:
+      type: object
+      properties:
+        question:
+          type: string
+      required: [question]
+
+    AetherQueryResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+        sourceId:
+          type: string
+        sourceName:
+          type: string
+        interpretation:
+          type: string
+        evidence:
+          type: array
+          items:
+            type: string
+        confidence:
+          type: string
+          enum: [high, medium, low]
+        chainOfCustody:
+          type: object
+      required: [answer, sourceId, sourceName, interpretation, evidence, confidence, chainOfCustody]
+
+    SourceNodePreview:
+      type: object
+      description: Inspected, non-persisted preview of a candidate source. status is always "inspected".
+      properties:
+        title:
+          type: string
+        sourceCatalogue:
+          type: string
+        authority:
+          type: string
+        sourceUrl:
+          type: string
+        accessMethod:
+          type: string
+          enum: [webpage, csv, json, api, table, file, unknown]
+        description:
+          type: string
+        evidenceDomains:
+          type: array
+          items:
+            type: string
+        tags:
+          type: array
+          items:
+            type: string
+        createdBy:
+          type: string
+          enum: [operator]
+        status:
+          type: string
+          enum: [inspected, approved, rejected]
+        inspectionWarnings:
+          type: array
+          items:
+            type: string
+      required:
+        - title
+        - sourceCatalogue
+        - authority
+        - sourceUrl
+        - accessMethod
+        - description
+        - evidenceDomains
+        - tags
+        - createdBy
+        - status
+        - inspectionWarnings
+
+    PathfinderSource:
+      type: object
+      description: Persisted, operator-approved source node.
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        sourceCatalogue:
+          type: string
+        authority:
+          type: string
+        sourceUrl:
+          type: string
+        accessMethod:
+          type: string
+          enum: [webpage, csv, json, api, table, file, unknown]
+        description:
+          type: string
+        evidenceDomains:
+          type: array
+          items:
+            type: string
+        tags:
+          type: array
+          items:
+            type: string
+        createdBy:
+          type: string
+        status:
+          type: string
+          enum: [inspected, approved, rejected]
+        inspectionWarnings:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - sourceCatalogue
+        - authority
+        - sourceUrl
+        - accessMethod
+        - description
+        - evidenceDomains
+        - tags
+        - createdBy
+        - status
+        - inspectionWarnings
+        - createdAt
+
+    InspectSourceRequest:
+      type: object
+      properties:
+        url:
+          type: string
+          description: Full https:// address of the candidate source to inspect.
+      required: [url]
+
+    CreatePathfinderSourceRequest:
+      type: object
+      description: Operator-approved source node to persist. Mirrors an inspected preview.
+      properties:
+        title:
+          type: string
+        sourceCatalogue:
+          type: string
+        authority:
+          type: string
+        sourceUrl:
+          type: string
+        accessMethod:
+          type: string
+          enum: [webpage, csv, json, api, table, file, unknown]
+        description:
+          type: string
+        evidenceDomains:
+          type: array
+          items:
+            type: string
+        tags:
+          type: array
+          items:
+            type: string
+        inspectionWarnings:
+          type: array
+          items:
+            type: string
+      required:
+        - title
+        - sourceCatalogue
+        - authority
+        - sourceUrl
+        - accessMethod
+        - evidenceDomains
+        - tags
+
+    SourceConflict:
+      type: object
+      description: Returned when an operator tries to catalogue an authority or URL that is already present.
+      properties:
+        error:
+          type: string
+        existing:
+          $ref: "#/components/schemas/PathfinderSource"
+      required: [error, existing]

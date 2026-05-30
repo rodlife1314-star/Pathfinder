@@ -1,0 +1,7 @@
+- [Pathfinder concept-ID coupling](pathfinder-concepts.md) — dataset/source `tags` must equal reasoning concept IDs (CONCEPT_BY_ID) or recommendation scoring silently zeros them.
+- [Server-side URL fetch SSRF guard](server-url-fetch-ssrf.md) — any route fetching an operator-supplied URL must DNS-resolve + block private/loopback/link-local/metadata IPs and validate every redirect hop manually.
+- [api-server pre-existing typecheck errors](api-server-preexisting-errors.md) — 3 unrelated TS errors are expected; don't chase them when validating new api-server work.
+- [Splitting artifacts into separate apps](artifact-split-separate-urls.md) — separate URLs = separate Replit projects (fork); promote an artifact to root by freeing `/` then editing its toml; deleting the dir auto-removes its workflow.
+- [Pathfinder recommendation merge](pathfinder-recommendation-merge.md) — approved sources reach recommendations only via the UI's client-side buildCatalogue merge; there is no server recommend endpoint.
+- [Pathfinder source tags are a snapshot](pathfinder-source-tag-snapshot.md) — persisted source `tags` are frozen at approval time; changing the concept graph/registry does NOT update existing rows — re-approve them.
+- [Pathfinder duplicate-source guard](pathfinder-duplicate-guard.md) — "one node per authority/URL" must be DB-unique-index race-safe, not in-memory only; app normalization must match index expr.

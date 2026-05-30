@@ -1,0 +1,36 @@
+{
+  "name": "@workspace/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hello": "tsx ./src/hello.ts",
+    "demo:pathfinder-source": "tsx ./src/pathfinder-source-demo.ts",
+    "demo:pathfinder-fieldtest2": "tsx ./src/pathfinder-fieldtest2.ts",
+    "demo:pathfinder-fieldtest3": "tsx ./src/pathfinder-fieldtest3.ts",
+    "demo:pathfinder-fieldtest4": "tsx ./src/pathfinder-fieldtest4.ts",
+    "seed:dessert": "tsx ./src/seed-dessert.ts",
+    "seed:prep": "tsx ./src/seed-prep-specs.ts",
+    "seed:burger": "tsx ./src/seed-burger-specs.ts",
+    "seed:starters": "tsx ./src/seed-starter-specs.ts",
+    "seed:dessert-crumble": "tsx ./src/seed-dessert-crumble.ts",
+    "seed:dessert-full": "tsx ./src/seed-dessert-full.ts",
+    "seed:dessert-panna-cotta": "tsx ./src/seed-dessert-panna-cotta.ts",
+    "seed:founder-6": "tsx ./src/seed-founder-6.ts",
+    "seed:gemini-bible": "tsx ./src/seed-gemini-bible.ts",
+    "seed:rodz-bible": "tsx ./src/seed-rodz-bible.ts",
+    "seed:wmm": "tsx ./src/seed-wmm.ts",
+    "pathfinder": "tsx ./src/pathfinder-demo.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@workspace/db": "workspace:*",
+    "@workspace/pathfinder": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "catalog:"
+  }
+}
